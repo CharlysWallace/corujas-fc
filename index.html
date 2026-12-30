@@ -300,6 +300,24 @@ button.camisa { border: 0; padding: 0; overflow: hidden; }
 .abertura .asa { transform-origin: 0 0; }
 .abertura .btn { position: absolute; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); }
 
+/* easter eggs */
+.festa { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+.festa > * { position: absolute; }
+.festa svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.festa .asa { transform-origin: 0 0; }
+.festa .grito { inset: 0; display: grid; place-items: center; font: 400 min(21vw, 15rem)/1 var(--titulo); color: var(--preto); background: var(--amarelo); }
+.festa .espia { right: 24px; bottom: 0; width: 170px; height: 160px; padding: 22px 22px 0; background: #17100f; border-radius: 85px 85px 0 0; }
+.festa .fala { right: 200px; bottom: 90px; border: 2px solid #17100f; background: var(--amarelo); color: var(--preto); font-weight: 700; padding: 10px 14px; border-radius: 12px 12px 0 12px; max-width: 190px; }
+.trave { position: relative; aspect-ratio: 36 / 23; border-radius: 12px; overflow: hidden; background: linear-gradient(#2a3b2c 0 78%, #3c6e3f 78%); }
+.trave .rede { position: absolute; left: 7%; right: 7%; top: 9%; height: 69%; border: 7px solid #fff; border-bottom: 0; background: repeating-linear-gradient(45deg, transparent 0 13px, rgb(255 255 255 / .16) 13px 14px), repeating-linear-gradient(-45deg, transparent 0 13px, rgb(255 255 255 / .16) 13px 14px); display: grid; grid-template: repeat(2, 1fr) / repeat(3, 1fr); }
+.trave .rede button { background: none; border: 0; border-radius: 8px; }
+.trave .rede button:hover:not(:disabled) { background: rgb(255 222 0 / .28); }
+.trave .goleiro, .trave .bola { position: absolute; transform: translate(-50%, -50%); pointer-events: none; transition: left .42s cubic-bezier(.2,.7,.3,1), top .42s cubic-bezier(.2,.7,.3,1), width .42s; }
+.trave .goleiro { width: 27%; }
+.trave .goleiro svg { display: block; width: 100%; overflow: visible; }
+.trave .bola { width: 9%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #17100f 0 22%, transparent 23%), radial-gradient(circle at 12% 30%, #17100f 0 14%, transparent 15%), radial-gradient(circle at 88% 30%, #17100f 0 14%, transparent 15%), radial-gradient(circle at 26% 90%, #17100f 0 14%, transparent 15%), radial-gradient(circle at 74% 90%, #17100f 0 14%, transparent 15%), #fff; }
+@media (max-width: 860px) { .festa .espia { width: 124px; height: 116px; padding: 16px 16px 0; bottom: 60px; right: 10px; } .festa .fala { right: 140px; bottom: 126px; } }
+
 /* janelas */
 dialog { border: 1px solid var(--linha); border-radius: 18px; background: var(--fundo); color: var(--texto); width: min(620px, calc(100vw - 20px)); max-height: 92dvh; padding: 0; }
 dialog .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -628,7 +646,7 @@ const anos = mod => [...new Set([...db.jogos.filter(j => daMod(j, mod) && j.stat
 const compsDe = mod => db.campeonatos.filter(c => daMod(c, mod)).sort((a, b) => b.ano - a.ano || a.nome.localeCompare(b.nome));
 const rotComp = c => `${c.nome} ${c.ano}${ui.mod === "tudo" ? ` (${NOME_MOD[c.mod]})` : ""}`;
 const porData = (a, b) => (b.data + b.hora).localeCompare(a.data + a.hora);
-const placaTime = f => { const t = doTime(f); return `<dl class="numeros">${[["Jogos", t.j], ["Vitórias", t.v], ["Empates", t.e], ["Derrotas", t.d], ["Gols pró", t.gp], ["Gols contra", t.gc], ["Saldo", (t.gp > t.gc ? "+" : "") + (t.gp - t.gc)], ["Aproveit.", t.ap + "%"]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`; };
+const placaTime = f => { const t = doTime(f); return `<dl class="numeros">${[["Jogos", t.j], ["Vitórias", t.v], ["Empates", t.e], ["Derrotas", t.d], ["Gols pró", t.gp], ["Gols contra", t.gc], ["Saldo", (t.gp > t.gc ? "+" : "") + (t.gp - t.gc)], ["Aproveit.", t.ap + "%"]].map(([a, b]) => `<div${a === "Gols pró" ? " data-golpro" : ""}><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`; };
 
 /* ---------- telas ---------- */
 const btnNovo = (acao, txt) => podeEditar() ? `<button class="btn pri" data-a="${acao}">${txt}</button>` : "";
@@ -799,7 +817,7 @@ const VER = {
   clube() {
     const h = new Date(); let id = h.getFullYear() - 2015; if (h < new Date(h.getFullYear(), 9, 11)) id--;
     return `<section class="capa"><img src="${ESCUDO}" alt="Escudo do Corujas FC"><div class="txt"><div><h1>Corujas Futebol Clube</h1><p>${id} anos de história</p></div></div></section>
-    <section class="caixa"><h2>Ficha do clube</h2><ul class="lista">${[["Fundação", "11/10/2015"], ["Cidade", "Embu das Artes - SP"], ["Apelido", "Aurinegros do Embu"], ["Cores", "Amarelo e preto"], ["Lema", "Voamos juntos, somos corujas"]].map(([a, b]) => `<li><span class="cresce sub">${a}</span><b>${b}</b></li>`).join("")}</ul></section>
+    <section class="caixa"><h2>Ficha do clube</h2><ul class="lista">${[["Fundação", "11/10/2015"], ["Cidade", "Embu das Artes - SP"], ["Apelido", "Aurinegros do Embu"], ["Cores", "Amarelo e preto"], ["Lema", "Voamos juntos, somos corujas"]].map(([a, b]) => `<li${a === "Fundação" ? " data-fundacao" : ""}><span class="cresce sub">${a}</span><b>${b}</b></li>`).join("")}</ul></section>
     <section class="caixa"><h2>Nossa história</h2><p>O Corujas nasceu em 11 de outubro de 2015, jogando society. Depois migrou para o futsal. Aqui a história das duas modalidades fica guardada separada e também somada, jogador por jogador.</p></section>`;
   },
   gestao() {
@@ -954,7 +972,7 @@ function janConferir(r) {
 /* ---------- ações dos botões ---------- */
 const EDITOR = ["lanca-", "novo-", "edita-", "apaga-"], DONO = ["novo-resumo", "edita-resumo", "apaga-resumo", "novo-usuario", "tira-usuario", "importar", "grava-import", "limpa-hist", "backup", "restaurar", "zerar"];
 const ACOES = {
-  mod: v => ir(ui.tela, v), ir: v => ir(v), fechar, telao: () => abrirTelao(), perfil: v => janPerfil(v), jogo: janSumula, comp: verComp,
+  mod: v => ir(ui.tela, v), ir: v => ir(v), fechar, telao: () => abrirTelao(), perfil: v => { janPerfil(v); if (niver().some(x => x.p.id === v && x.faltam === 0)) { confete(); achou("parabens"); } }, jogo: janSumula, comp: verComp,
   rank: v => { ui.rank = v; desenhar(); }, elenco: v => { ui.elenco = v; desenhar(); }, vista: v => { ui.vista = v; desenhar(); },
   tema: () => { const t = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro"; document.documentElement.dataset.tema = t; try { localStorage.setItem(CHAVE + "_tema", t); } catch { /* vale só nesta visita */ } desenhar(); $("[data-a=tema]").focus(); },
   mais: () => janela("Menu", `<nav class="menu">${TELAS.map(t => `<a href="#/${ui.mod}/${t[0]}" data-a="fechar"${t[0] === ui.tela ? ' aria-current="page"' : ""}>${ico(t[2])}${t[1]}</a>`).join("")}</nav>`),
@@ -1146,15 +1164,23 @@ function abrirTelao() {
 
 /* ---------- abertura: as corujas voam e a última pousa no escudo ----------
    Os desenhos saem do próprio escudo. Se o escudo mudar, ajuste as faixas de números abaixo. */
-function abertura() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate) return;
+const paradinho = () => matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate;
+let pecasProntas;
+function pecas() {
+  if (pecasProntas) return pecasProntas;
   const ps = [...new DOMParser().parseFromString(atob(ESCUDO.split(",")[1]), "image/svg+xml").querySelectorAll("path")].map(p => p.outerHTML);
-  if (ps.length !== 89) return;
+  if (ps.length !== 89) return null;
   const faixa = (...f) => f.flatMap(([a, b]) => ps.slice(a, b + 1)).join("");
   const esq = [6, 13], dir = [20, 27], corpo = [[3, 5], [14, 19], [28, 30]];
   const svg = d => `<svg viewBox="0 0 707 713" aria-hidden="true"><g transform="translate(-71 -69)">${d}</g></svg>`;
   const asa = (lado, x, d) => `<g transform="translate(${x} 430)"><g class="asa" data-lado="${lado}"><g transform="translate(${-x} -430)">${d}</g></g></g>`;
   const coruja = sombra => svg(asa(1, 336, faixa(esq, ...(sombra ? [[49, 55], [63, 63]] : []))) + asa(-1, 514, faixa(dir, ...(sombra ? [[56, 62]] : []))) + faixa(...corpo, ...(sombra ? [[64, 88]] : [])));
+  return pecasProntas = { faixa, svg, coruja };
+}
+const bater = (el, vezes, ms, delay = 0) => el.querySelectorAll(".asa").forEach(a => { const g = -78 * a.dataset.lado; a.animate([{ transform: "rotate(0deg)", easing: "ease-in-out" }, { transform: `rotate(${g}deg)`, easing: "ease-in-out" }, { transform: "rotate(0deg)" }], { duration: ms, iterations: vezes, delay }); });
+function abertura() {
+  if (paradinho() || !pecas()) return;
+  const { faixa, svg, coruja } = pecas();
   /* bando: destino em % da tela, tamanho final, início e duração em ms */
   const bando = [[-62, -30, 1.5, 0, 1500], [60, -42, 1.3, 120, 1600], [-30, -72, 1.1, 300, 1500], [66, 22, 1.8, 420, 1500], [-68, 34, 1.9, 560, 1500], [28, -74, 1.2, 700, 1500], [-14, 78, 1.7, 820, 1450]];
   const cena = document.createElement("div"); cena.className = "abertura";
@@ -1163,7 +1189,6 @@ function abertura() {
   const alvo = [...document.querySelectorAll(".capa img, .marca img")].find(i => { const c = i.getBoundingClientRect(); return c.width && c.top >= 0 && c.bottom <= innerHeight; });
   let fim = false;
   const acabar = () => { if (fim) return; fim = true; cena.remove(); document.body.style.overflow = ""; if (alvo) alvo.style.visibility = ""; removeEventListener("keydown", acabar); };
-  const bater = (el, vezes, ms, delay = 0) => el.querySelectorAll(".asa").forEach(a => { const g = -78 * a.dataset.lado; a.animate([{ transform: "rotate(0deg)", easing: "ease-in-out" }, { transform: `rotate(${g}deg)`, easing: "ease-in-out" }, { transform: "rotate(0deg)" }], { duration: ms, iterations: vezes, delay }); });
   cena.querySelectorAll(".voa").forEach((el, i) => {
     const [x, y, s, delay, duration] = bando[i], t = (k, e, g) => `translate(${x * k}vw, ${y * k}vh) scale(${e}) rotate(${g}deg)`, g = x / 6;
     el.animate([{ transform: t(.06, .05, 0), opacity: 0 }, { opacity: 1, offset: .15 }, { transform: t(.3, s * .32, g * .5), opacity: 1, offset: .55 }, { transform: t(1.25, s, g), opacity: 1 }], { duration, delay, easing: "cubic-bezier(.25,.1,.85,.65)", fill: "both" });
@@ -1184,6 +1209,83 @@ function abertura() {
   h.animate([{ opacity: 1 }, { opacity: 1 }], chega + voo + 950).finished.then(sair, acabar);
   cena.addEventListener("click", acabar); addEventListener("keydown", acabar);
 }
+
+/* ---------- easter eggs ----------
+   voo: 5 toques no escudo | gol: digitar "gol" ou 3 toques em Gols pró | penalti: 3 toques na data de fundação
+   noite: abrir o site entre 0h e 5h | parabens: abrir a ficha de quem faz aniversário hoje */
+const OVOS = { voo: "Voamos juntos", gol: "Grito de gol", penalti: "Pênalti contra a coruja", noite: "Coruja da madrugada", parabens: "Parabéns, craque" };
+function achou(id) {
+  let l = []; try { l = JSON.parse(localStorage.getItem(CHAVE + "_ovos")) || []; } catch { /* começa do zero */ }
+  if (l.includes(id)) return; l.push(id);
+  try { localStorage.setItem(CHAVE + "_ovos", JSON.stringify(l)); } catch { /* sem espaço: só não conta */ }
+  const n = Object.keys(OVOS).filter(k => l.includes(k)).length, t = Object.keys(OVOS).length;
+  avisar(n === t ? `Você achou os ${t} segredos do Corujas!` : `Segredo ${n} de ${t}: ${OVOS[id]}`);
+}
+const sorte = (a, b) => a + Math.random() * (b - a);
+function festa(html, ms) { $(".festa")?.remove(); const f = document.createElement("div"); f.className = "festa"; f.setAttribute("aria-hidden", "true"); f.innerHTML = html; ($("#janela").open ? $("#janela") : document.body).append(f); setTimeout(() => f.remove(), ms); return f; }
+function voo() {
+  achou("voo"); if (paradinho() || !pecas()) return;
+  let c = pecas().coruja(false); if (document.documentElement.dataset.tema === "claro") c = c.replaceAll("#ffdd00", "#17100f");
+  const f = festa(Array.from({ length: 11 }, () => `<div>${c}</div>`).join(""), 5200);
+  [...f.children].forEach((el, i) => {
+    const t = sorte(60, 190), y = sorte(15, 95), volta = i % 3 === 2, x = volta ? [110, -30] : [-30, 110]; el.style.cssText = `width:${t}px;height:${t}px;left:0;top:0`;
+    el.animate([{ transform: `translate(${x[0]}vw, ${y}vh) rotate(${volta ? -10 : 10}deg)` }, { transform: `translate(40vw, ${y - sorte(12, 30)}vh)` }, { transform: `translate(${x[1]}vw, ${y - sorte(40, 70)}vh) rotate(${volta ? -14 : 14}deg)` }], { duration: sorte(2600, 3700), delay: i * 130, fill: "both" });
+    bater(el, Infinity, sorte(300, 420));
+  });
+}
+function confete(qtd = 70) {
+  if (paradinho()) return;
+  const cor = ["#ffde00", "#17100f", "#ffae00", "#ffffff"], f = festa(Array.from({ length: qtd }, (_, i) => `<i style="left:${sorte(0, 100)}%;top:-24px;width:9px;height:15px;background:${cor[i % 4]}"></i>`).join(""), 4200);
+  [...f.children].forEach(el => el.animate([{ transform: "none" }, { transform: `translate(${sorte(-90, 90)}px, 112vh) rotate(${sorte(-900, 900)}deg)` }], { duration: sorte(2000, 3400), delay: sorte(0, 700), easing: "cubic-bezier(.3,.1,.7,1)", fill: "both" }));
+}
+function gritoGol() {
+  achou("gol"); if (paradinho()) return;
+  const f = festa(`<div class="grito"><span>GOOOL!</span></div>`, 1900), g = f.firstElementChild;
+  g.animate([{ clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", offset: .22 }, { clipPath: "circle(75% at 50% 50%)", offset: .82 }, { clipPath: "circle(0% at 50% 50%)" }], { duration: 1900, easing: "ease-in-out", fill: "both" });
+  g.firstElementChild.animate([{ transform: "scale(.3) rotate(-8deg)" }, { transform: "scale(1.12) rotate(3deg)", offset: .35 }, { transform: "scale(1)", offset: .5 }, { transform: "scale(1.05)" }], { duration: 1900, easing: "ease-out" });
+}
+function corujaDaNoite() {
+  const h = new Date().getHours(); if (h >= 5 || $(".abertura") || $(".telao") || $("#janela").open || sessionStorage.getItem(CHAVE + "_noite") || !pecas()) return;
+  sessionStorage.setItem(CHAVE + "_noite", "1"); setTimeout(achou, 5700, "noite");
+  const f = festa(`<div class="espia">${pecas().coruja(true)}</div><div class="fala">Acordado a essa hora? Coruja de verdade!</div>`, 5600); if (paradinho()) return;
+  f.children[0].animate([{ transform: "translateY(110%)" }, { transform: "none", offset: .1 }, { transform: "none", offset: .9 }, { transform: "translateY(110%)" }], { duration: 5600, easing: "ease-out", fill: "both" });
+  f.children[1].animate([{ opacity: 0 }, { opacity: 0, offset: .12 }, { opacity: 1, offset: .18 }, { opacity: 1, offset: .86 }, { opacity: 0, offset: .9 }, { opacity: 0 }], { duration: 5600, fill: "both" });
+  bater(f, 2, 420, 900);
+}
+function penalti() {
+  achou("penalti"); let n = 0, gols = 0; const nomes = ["no alto à esquerda", "no alto, no meio", "no alto à direita", "embaixo à esquerda", "embaixo, no meio", "embaixo à direita"], X_ = [22, 50, 78], Y_ = [27, 60];
+  janela("Pênalti contra a coruja", `<p id="pen-txt" role="status">Toque no canto do gol para bater. São 5 cobranças.</p><div class="trave"><div class="rede">${nomes.map((t, i) => `<button data-canto="${i}" aria-label="Bater ${t}"></button>`).join("")}</div><div class="goleiro">${pecas()?.coruja(true) || ""}</div><div class="bola"></div></div><div class="cab"><b id="pen-pl" class="num">0 gols em 0 cobranças</b><button class="btn" id="pen-de-novo" hidden>Jogar de novo</button></div>`);
+  const j = $("#janela"), gk = j.querySelector(".goleiro"), bola = j.querySelector(".bola"), bts = [...j.querySelectorAll("[data-canto]")];
+  const pos = (e, x, y) => { e.style.left = x + "%"; e.style.top = y + "%"; }, volta = () => { pos(gk, 50, 52); pos(bola, 50, 90); bola.style.width = ""; };
+  volta(); $("#pen-de-novo").onclick = penalti;
+  bts.forEach((b, i) => b.onclick = () => {
+    bts.forEach(x => x.disabled = true); const c = i % 3, l = i < 3 ? 0 : 1, gc = Math.floor(sorte(0, 3)), gl = Math.random() < .5 ? 0 : 1, fora = l === 0 && c !== 1 && Math.random() < .12, pegou = !fora && gc === c && (gl === l || Math.random() < .4);
+    pos(gk, X_[gc], pegou ? Y_[l] : Y_[gl]); pos(bola, fora ? (c ? 97 : 3) : X_[c], fora ? 5 : Y_[l]); bola.style.width = "6.5%"; if (!paradinho()) bater(gk, 1, 420);
+    n++; if (!pegou && !fora) gols++;
+    setTimeout(() => {
+      if (!b.isConnected) return;
+      $("#pen-txt").textContent = fora ? "Para fora! Quis caprichar demais." : pegou ? "Defendeu a coruja!" : "Gol! Sem chance para a coruja.";
+      $("#pen-pl").textContent = `${plural(gols, "gol", "gols")} em ${plural(n, "cobrança", "cobranças")}`;
+      setTimeout(() => {
+        if (!b.isConnected) return; if (n < 5) { volta(); bts.forEach(x => x.disabled = false); return; }
+        $("#pen-txt").textContent = gols === 5 ? "Cinco de cinco! Pode pedir a camisa 10." : gols >= 3 ? "Bom batedor. O professor já anotou seu nome." : "Hoje a coruja levou a melhor. Treina mais!";
+        $("#pen-de-novo").hidden = false; if (gols === 5) confete();
+      }, 1000);
+    }, 450);
+  });
+}
+/* conta toques seguidos no mesmo lugar */
+let toques = { k: "", n: 0, t: 0 }, digitado = "";
+document.addEventListener("click", e => {
+  const alvo = e.target.closest(".marca, .capa img") ? ["voo", 5, voo] : ui.tela === "clube" && e.target.closest("[data-fundacao]") ? ["pen", 3, penalti] : e.target.closest(".numeros [data-golpro]") ? ["gol", 3, gritoGol] : null;
+  if (!alvo) return void (toques.n = 0);
+  const agora = Date.now(); toques = { k: alvo[0], n: toques.k === alvo[0] && agora - toques.t < 900 ? toques.n + 1 : 1, t: agora };
+  if (toques.n === alvo[1]) { toques.n = 0; alvo[2](); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select")) return void (digitado = "");
+  digitado = (digitado + e.key.toLowerCase()).slice(-3); if (digitado === "gol") { digitado = ""; gritoGol(); }
+});
 
 /* ---------- eventos ---------- */
 document.addEventListener("click", e => {
@@ -1213,6 +1315,7 @@ addEventListener("resize", () => document.documentElement.style.setProperty("--t
 addEventListener("storage", e => { if (e.key === CHAVE) { db = carregar(); if (!$("#janela").open) desenhar(); } });
 rota();
 abertura();
+setTimeout(corujaDaNoite, 6500);
 </script>
 </body>
 </html>
