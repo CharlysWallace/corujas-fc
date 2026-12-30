@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#17100f">
 <meta name="robots" content="noindex">
 <title>Corujas FC | Aurinegros do Embu</title>
+<script>
+/* tema: o escolhido no botão ou, na primeira visita, o do aparelho */
+try { document.documentElement.dataset.tema = localStorage.getItem("corujas_fc_v1_tema") || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro"); } catch { document.documentElement.dataset.tema = "escuro"; }
+</script>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,24 +18,37 @@
 /* ============ CORES DO CLUBE (altere aqui) ============ */
 :root {
   --preto: #17100f;
-  --preto-2: #221a18;
-  --preto-3: #2f2522;
-  --linha: #43362f;
   --amarelo: #ffde00;
-  --ouro: #ffae00;
-  --texto: #faf5ea;
-  --texto-2: #bfb2a3;
-  --vitoria: #7ed491;
-  --derrota: #ff8b7a;
   --cartao-vm: #ef4035;
-  --futsal: #ffb648;
-  --society: #9bd45f;
   --titulo: "Alfa Slab One", Rockwell, "Roboto Slab", Georgia, serif;
   --corpo: Barlow, system-ui, "Segoe UI", Roboto, sans-serif;
+  --topo: 66px;
 }
+/* modo escuro (o telão e a abertura são sempre escuros) */
+:root, .telao, .ampliada, .abertura {
+  --fundo: #17100f; --caixa: #221a18; --caixa-2: #2f2522; --linha: #43362f;
+  --texto: #faf5ea; --texto-2: #bfb2a3; --destaque: #ffde00; --ouro: #ffae00;
+  --vitoria: #7ed491; --derrota: #ff8b7a; --futsal: #ffb648; --society: #9bd45f;
+}
+/* modo claro */
+:root[data-tema=claro] {
+  --fundo: #ffffff; --caixa: #f4f2ec; --caixa-2: #e6e2d6; --linha: #d3cdbd;
+  --texto: #17100f; --texto-2: #5d5348; --destaque: #7a5600; --ouro: #966200;
+  --vitoria: #17722f; --derrota: #b92d1c; --futsal: #955000; --society: #3c6e12;
+}
+.telao, .ampliada, .abertura { color: var(--texto); }
+[data-tema=claro] .lateral { background: var(--amarelo); border-right-color: var(--amarelo); }
+[data-tema=claro] .lateral .marca small, [data-tema=claro] .lateral .menu a { color: var(--preto); }
+[data-tema=claro] .lateral .menu a:hover { background: rgb(23 16 15 / .1); }
+[data-tema=claro] .lateral .menu a[aria-current] { background: var(--preto); color: var(--amarelo); }
+[data-tema=claro] .capa { background: var(--preto); color: #faf5ea; }
+[data-tema=claro] .capa h1 { color: var(--amarelo); }
+[data-tema=claro] .capa .prox { border-color: var(--amarelo); }
+[data-tema=claro] .cartao { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .35); }
 * { box-sizing: border-box; }
 html { color-scheme: dark; }
-body { margin: 0; background: var(--preto); color: var(--texto); font: 400 16px/1.45 var(--corpo); }
+html[data-tema=claro] { color-scheme: light; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 400 16px/1.45 var(--corpo); }
 h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
 h1, h2 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; text-wrap: balance; }
 h1 { font-size: clamp(1.55rem, 4.5vw, 2.1rem); }
@@ -39,7 +56,7 @@ h2 { font-size: 1.12rem; }
 h3 { font-size: 1rem; font-weight: 700; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
 .sub { color: var(--texto-2); font-size: .9rem; }
 .num { font-variant-numeric: tabular-nums; }
 [hidden] { display: none !important; }
@@ -53,39 +70,39 @@ button { cursor: pointer; }
 .marca small { color: var(--texto-2); }
 .menu { display: grid; gap: 2px; }
 .menu a { display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 0 12px; border-radius: 8px; color: var(--texto-2); text-decoration: none; font-weight: 600; }
-.menu a:hover { background: var(--preto-2); color: var(--texto); }
+.menu a:hover { background: var(--caixa); color: var(--texto); }
 .menu a[aria-current] { background: var(--amarelo); color: var(--preto); }
 .ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.topo { position: sticky; top: 0; z-index: 5; background: var(--preto); border-bottom: 1px solid var(--linha); padding: 10px 24px; display: flex; align-items: center; gap: 14px; }
+.topo { position: sticky; top: 0; z-index: 5; background: var(--fundo); border-bottom: 1px solid var(--linha); padding: 10px 24px; display: flex; align-items: center; gap: 14px; }
 .topo .marca { display: none; }
 .topo .conta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .conta span { font-size: .88rem; color: var(--texto-2); }
 main { padding: 24px 24px 60px; max-width: 1120px; display: grid; gap: 20px; }
 main > * { min-width: 0; }
 .barra-mob { display: none; }
-.aviso { background: var(--preto-3); padding: 9px 24px; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.aviso { background: var(--caixa-2); padding: 9px 24px; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 
 /* ============ COMPONENTES ============ */
-.seg { display: inline-flex; background: var(--preto-2); border: 1px solid var(--linha); border-radius: 10px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg { display: inline-flex; background: var(--caixa); border: 1px solid var(--linha); border-radius: 10px; padding: 3px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .seg button { border: 0; background: none; min-height: 38px; padding: 0 15px; border-radius: 7px; font-weight: 600; color: var(--texto-2); white-space: nowrap; }
 .seg button:hover { color: var(--texto); }
 .seg button[aria-pressed=true] { background: var(--amarelo); color: var(--preto); }
-.btn { border: 1px solid var(--linha); background: var(--preto-2); border-radius: 9px; min-height: 42px; padding: 0 16px; font-weight: 600; white-space: nowrap; }
+.btn { border: 1px solid var(--linha); background: var(--caixa); border-radius: 9px; min-height: 42px; padding: 0 16px; font-weight: 600; white-space: nowrap; }
 .btn:hover { border-color: var(--texto-2); }
 .btn.pri { background: var(--amarelo); border-color: var(--amarelo); color: var(--preto); font-weight: 700; }
 .btn.pri:hover { background: #ffe840; }
 .btn.perigo { color: var(--derrota); }
 .btn.mini { min-height: 36px; padding: 0 12px; font-size: .9rem; }
-.link { background: none; border: 0; padding: 4px 0; color: var(--amarelo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.link { background: none; border: 0; padding: 4px 0; color: var(--destaque); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
 .cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 10px; }
 .filtros label { flex: 0 1 230px; }
 label.campo, .filtros label { display: grid; gap: 5px; font-size: .88rem; font-weight: 600; color: var(--texto-2); min-width: 0; }
-.campo input, .campo select, .campo textarea, .filtros select { width: 100%; min-height: 44px; border: 1px solid var(--linha); border-radius: 9px; background: var(--preto-2); color: var(--texto); padding: 8px 12px; font-size: 1rem; font-weight: 500; }
+.campo input, .campo select, .campo textarea, .filtros select { width: 100%; min-height: 44px; border: 1px solid var(--linha); border-radius: 9px; background: var(--caixa); color: var(--texto); padding: 8px 12px; font-size: 1rem; font-weight: 500; }
 .campo input { min-width: 0; }
 .campo input[type=date] { padding-inline: 8px; }
 .campo textarea { min-height: 150px; font: 14px/1.4 ui-monospace, Consolas, monospace; white-space: pre; }
-.caixa { background: var(--preto-2); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.caixa { background: var(--caixa); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .lista { display: grid; list-style: none; }
 .lista > li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--linha); min-width: 0; }
@@ -111,14 +128,14 @@ abbr { text-decoration: none; }
 
 /* placar do time */
 .numeros { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1px; background: var(--linha); border-radius: 14px; overflow: hidden; }
-.numeros div { background: var(--preto-2); padding: 13px 8px; text-align: center; }
+.numeros div { background: var(--caixa); padding: 13px 8px; text-align: center; }
 .numeros dd { font-family: var(--titulo); font-size: 1.5rem; line-height: 1.2; }
 .numeros dt { font-size: .82rem; color: var(--texto-2); }
 .numeros div { display: flex; flex-direction: column-reverse; }
 
 /* jogos */
 .jogos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
-.jogo { width: 100%; text-align: left; background: var(--preto-2); border: 1px solid transparent; border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; }
+.jogo { width: 100%; text-align: left; background: var(--caixa); border: 1px solid transparent; border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; }
 .jogo:hover { border-color: var(--ouro); }
 .jogo .linha { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .86rem; color: var(--texto-2); }
 .placar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; font-weight: 700; overflow-wrap: anywhere; }
@@ -127,7 +144,7 @@ abbr { text-decoration: none; }
 .res { font-weight: 700; } .res.V { color: var(--vitoria); } .res.D { color: var(--derrota); } .res.E { color: var(--ouro); }
 
 /* tabelas */
-.rolagem { overflow-x: auto; background: var(--preto-2); border-radius: 14px; }
+.rolagem { overflow-x: auto; background: var(--caixa); border-radius: 14px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 11px 10px; text-align: right; white-space: nowrap; }
 th { font-size: .82rem; color: var(--texto-2); font-weight: 600; }
@@ -136,24 +153,71 @@ th:first-child, td:first-child { width: 46px; text-align: center; }
 th.nome, td.nome { text-align: left; white-space: normal; min-width: 130px; }
 td.nome button { background: none; border: 0; padding: 0; font-weight: 600; text-align: left; }
 td.nome button:hover { text-decoration: underline; }
-td.forte { font-weight: 700; color: var(--amarelo); font-size: 1.08rem; }
-tr.lider td:first-child { color: var(--amarelo); font-family: var(--titulo); }
+td.forte { font-weight: 700; color: var(--destaque); font-size: 1.08rem; }
+tr.lider td:first-child { color: var(--destaque); font-family: var(--titulo); }
 .perfil th:first-child, .perfil td:first-child { width: auto; text-align: left; }
 
 /* premios e hall */
 .premios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .premios.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.premio { background: var(--preto-2); border-radius: 14px; padding: 16px; display: grid; gap: 3px; align-content: start; }
+.premio { background: var(--caixa); border-radius: 14px; padding: 16px; display: grid; gap: 3px; align-content: start; }
 .premio .quem { font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
-.premio .valor { color: var(--amarelo); font-weight: 600; }
+.premio .valor { color: var(--destaque); font-weight: 600; }
 .premio.craque { background: var(--amarelo); color: var(--preto); grid-column: 1 / -1; padding: 20px 22px; }
 .premio.craque .sub, .premio.craque .valor { color: var(--preto); }
 .premio.craque .quem { font: 400 clamp(1.6rem, 5vw, 2.3rem)/1.15 var(--titulo); }
 .podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; text-align: center; }
 .podio > div { display: grid; gap: 6px; }
 .podio .quem { font-weight: 700; overflow-wrap: anywhere; line-height: 1.2; }
-.podio .bloco { background: var(--preto-3); border-radius: 10px 10px 0 0; padding-top: 12px; font: 400 1.7rem/1 var(--titulo); }
+.podio .bloco { background: var(--caixa-2); border-radius: 10px 10px 0 0; padding-top: 12px; font: 400 1.7rem/1 var(--titulo); }
 .podio .p1 .bloco { background: var(--amarelo); color: var(--preto); height: 128px; } .podio .p2 .bloco { height: 92px; } .podio .p3 .bloco { height: 66px; }
+
+/* seletor de modalidade */
+.mods { --i: 0; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(500px, 100%); margin: 0 8px; }
+.mods::before, .mods::after { content: ""; position: absolute; inset: 0; border-radius: 8px; transform: skewX(-12deg); z-index: -2; background: var(--caixa); }
+.mods::after { z-index: -1; width: calc(100% / 3); background: var(--amarelo); transform: translateX(calc(var(--i) * 100%)) skewX(-12deg); transition: transform .38s cubic-bezier(.3, 1.25, .5, 1); }
+.mods button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 4px 8px; border: 0; background: none; color: var(--texto-2); text-align: left; transition: color .2s; }
+.mods button:hover { color: var(--texto); }
+.mods button[aria-pressed=true] { color: var(--preto); }
+.mods img { width: 30px; height: 32px; object-fit: contain; }
+.mods .ico { width: 26px; height: 26px; }
+.mods b { display: block; font: 400 1.02rem/1.1 var(--titulo); }
+.mods small { font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.tema { width: 40px; padding: 0; display: grid; place-items: center; }
+
+/* cena do elenco: cada atleta e um painel preso que o proximo cobre ao rolar */
+.cena { --alto: calc(100svh - var(--topo) - 28px); }
+.ato { position: sticky; top: calc(var(--topo) + 14px); height: var(--alto); min-height: 400px; border-radius: 18px; overflow: hidden; padding: clamp(18px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 4vw, 48px); align-items: center; --a: var(--amarelo); --b: var(--preto); background: var(--a); color: var(--b); }
+.ato:nth-child(even) { --a: var(--preto); --b: var(--amarelo); }
+.ato .fig { height: 100%; min-height: 0; display: grid; place-items: center; transform: translateY(9%) rotate(-6deg); transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.ato .fig > * { max-width: 100%; max-height: 100%; min-height: 0; }
+.ato .fig svg { width: 100%; height: 100%; }
+.ato .fig img { height: 100%; width: 100%; object-fit: contain; }
+.ato .info { transform: translateY(46px); transition: transform .6s .05s cubic-bezier(.2, .8, .2, 1); min-width: 0; }
+.ato.viva .fig, .ato.viva .info { transform: none; }
+.ato h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); overflow-wrap: anywhere; }
+.ato p { font-weight: 600; font-size: 1.05rem; }
+.ato dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; margin: 20px 0; }
+.ato dl div { display: flex; flex-direction: column-reverse; border-top: 2px solid; padding-top: 6px; }
+.ato dd { font: 400 clamp(1.7rem, 3.6vw, 2.7rem)/1 var(--titulo); }
+.ato dt { font-weight: 600; font-size: .92rem; }
+.ato .btn { background: var(--b); color: var(--a); border-color: var(--b); display: inline-flex; align-items: center; }
+.ato .btn.leve { background: none; color: var(--b); }
+.ato .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.ato .conta-a { position: absolute; right: 18px; top: 14px; font-weight: 700; }
+
+/* agenda */
+.proximo { background: var(--amarelo); color: var(--preto); border-radius: 18px; padding: clamp(18px, 4vw, 32px); display: grid; gap: 14px; }
+.proximo .sub { color: var(--preto); font-weight: 600; font-size: 1rem; }
+.proximo .duelo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.proximo .duelo img { width: clamp(70px, 14vw, 116px); }
+.proximo h2 { font-size: clamp(1.6rem, 5vw, 2.7rem); overflow-wrap: anywhere; }
+.proximo .falta { font: 400 1.25rem/1.1 var(--titulo); }
+.proximo .recado { border-top: 2px solid; padding-top: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+.proximo .btn, .capa .btn { background: var(--preto); color: var(--amarelo); border-color: var(--preto); }
+[data-tema=claro] .capa .btn { background: var(--amarelo); color: var(--preto); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+.proximo a.btn { color: var(--amarelo); justify-self: start; }
 
 /* fotos */
 .camisa img, .retrato { object-fit: cover; object-position: 50% 18%; }
@@ -167,11 +231,64 @@ button.camisa { border: 0; padding: 0; overflow: hidden; }
 .ficha .dados { display: grid; gap: 12px; justify-items: start; }
 .arquivo { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
 .arquivo input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-.arquivo:focus-within { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+.arquivo:focus-within { outline: 3px solid var(--destaque); outline-offset: 2px; }
 .ampliada { position: fixed; inset: 0; z-index: 15; pointer-events: none; background: rgb(0 0 0 / .78); display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; opacity: 0; transition: opacity .16s; }
 .ampliada.on { opacity: 1; }
 .ampliada img { max-width: 82vw; height: min(72vh, 640px); border-radius: 18px; object-fit: contain; }
 .ampliada b { font: 400 1.6rem/1.1 var(--titulo); }
+
+/* modo telao: tudo em em, para crescer junto com a TV */
+.telao { position: fixed; inset: 0; z-index: 40; background: var(--preto); overflow: hidden; font-size: min(1.8vw, 3.2vh); line-height: 1.25; outline: 0; }
+.telao.parado { cursor: none; }
+.tl { position: absolute; inset: 0; padding: 2.4em 3.2em 3em; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1.1em; opacity: 0; transition: opacity .5s; }
+.tl.on { opacity: 1; }
+.tl header { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.tl header img { width: 4.2em; }
+.tl h2 { font-size: 2.5em; }
+.tl header p { color: var(--texto-2); margin-top: .2em; }
+.tl .corpo { align-self: center; display: grid; gap: .65em; min-width: 0; }
+.tl .barra { display: grid; grid-template-columns: 1.8em 2.9em minmax(0, 1fr) auto; align-items: center; gap: .9em; }
+.tl .barra .pos { font: 400 1.7em/1 var(--titulo); text-align: center; }
+.tl .barra .camisa { width: 2.9em; height: 3.35em; border-radius: .4em; }
+.tl .linha-t .camisa { width: 2em; height: 2.3em; border-radius: .3em; }
+.tl .barra .nome { font-weight: 700; font-size: 1.3em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl .barra i { display: block; height: .75em; margin-top: .25em; border-radius: .2em; background: var(--caixa-2); overflow: hidden; }
+.tl .barra i::before { content: ""; display: block; height: 100%; width: var(--w); background: var(--amarelo); transform-origin: 0 0; animation: cresce 1.1s .25s cubic-bezier(.2,.7,.2,1) both; }
+.tl .barra .val { font: 400 2.3em/1 var(--titulo); min-width: 2.2em; text-align: right; }
+.tl .barra:first-child .pos, .tl .barra:first-child .val { color: var(--amarelo); }
+@keyframes cresce { from { transform: scaleX(0); } }
+.tl .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tl .numeros div { padding: 1.1em .4em; }
+.tl .numeros dd { font-size: 3.1em; } .tl .numeros dt { font-size: 1.1em; }
+.tl .linha-t { display: flex; align-items: center; gap: 1em; padding: .4em 0; border-top: 1px solid var(--linha); font-size: 1.25em; }
+.tl .linha-t:first-child { border-top: 0; }
+.tl .linha-t strong { font: 400 1.45em/1 var(--titulo); white-space: nowrap; }
+.tl .linha-t .res { width: 5em; }
+.tl .linha-t .sub { font-size: .8em; }
+.tl.amarela { background: var(--amarelo); color: var(--preto); }
+.tl.amarela .sub { color: var(--preto); }
+.tl.capa-t { grid-template: minmax(0, 1fr) / minmax(0, 34em); justify-content: center; align-items: center; justify-items: center; text-align: center; }
+.tl.capa-t > div { display: grid; justify-items: center; gap: 1em; }
+.tl.capa-t img { height: min(20em, 56vh); }
+.tl.capa-t h2 { font-size: 3em; }
+.tl.atleta { grid-template: minmax(0, 1fr) / minmax(0, .8fr) minmax(0, 1fr); gap: 3em; align-items: center; }
+.tl.atleta > img { width: 100%; height: 100%; object-fit: contain; min-height: 0; border-radius: .6em; }
+.tl.atleta h2 { font-size: 4.2em; overflow-wrap: anywhere; }
+.tl.atleta p { font-size: 1.3em; font-weight: 600; }
+.tl.atleta dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9em 2em; margin-top: 1.4em; }
+.tl.atleta dl div { display: flex; flex-direction: column-reverse; border-top: 3px solid var(--preto); padding-top: .4em; }
+.tl.atleta dd { font: 400 3.4em/1 var(--titulo); } .tl.atleta dt { font-size: 1.1em; font-weight: 600; }
+.telao .tempo { position: absolute; left: 0; bottom: 0; height: .35em; width: 100%; background: var(--ouro); transform-origin: 0 0; z-index: 2; }
+.telao nav { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; font-size: 16px; background: var(--preto); border: 1px solid var(--linha); padding: 6px; border-radius: 13px; transition: opacity .3s; }
+.telao.parado nav { opacity: 0; pointer-events: none; }
+@media (max-aspect-ratio: 1/1) {
+  .telao { font-size: min(3.5vw, 1.9vh); }
+  .tl { padding: 2em 1.4em 5em; }
+  .tl .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl.atleta { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 1.4em; }
+  .tl .linha-t { flex-wrap: wrap; gap: .2em .7em; }
+}
+@media (prefers-reduced-motion: reduce) { .tl { transition: none; } .tl .barra i::before { animation: none; } }
 
 /* abertura */
 .abertura { position: fixed; inset: 0; z-index: 50; overflow: hidden; cursor: pointer; }
@@ -184,14 +301,14 @@ button.camisa { border: 0; padding: 0; overflow: hidden; }
 .abertura .btn { position: absolute; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); }
 
 /* janelas */
-dialog { border: 1px solid var(--linha); border-radius: 18px; background: var(--preto); color: var(--texto); width: min(620px, calc(100vw - 20px)); max-height: 92dvh; padding: 0; }
+dialog { border: 1px solid var(--linha); border-radius: 18px; background: var(--fundo); color: var(--texto); width: min(620px, calc(100vw - 20px)); max-height: 92dvh; padding: 0; }
 dialog .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 dialog::backdrop { background: rgb(0 0 0 / .72); }
 .jan { padding: 20px; display: grid; gap: 16px; }
 .jan > * { min-width: 0; }
 .jan .topo-jan { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
 .fechar { background: none; border: 0; width: 40px; height: 40px; margin: -8px -8px 0 0; display: grid; place-items: center; border-radius: 8px; }
-.fechar:hover { background: var(--preto-3); }
+.fechar:hover { background: var(--caixa-2); }
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .form .todo { grid-column: 1 / -1; }
 .checks { display: flex; flex-wrap: wrap; gap: 6px 18px; border: 0; padding: 0; margin: 0; }
@@ -205,14 +322,14 @@ input[type=checkbox], input[type=radio] { width: 19px; height: 19px; accent-colo
 .sum.tit { border: 0; font-size: .8rem; color: var(--texto-2); text-align: center; padding-bottom: 0; }
 .sum.tit :first-child { text-align: left; }
 .sum .pres { display: flex; align-items: center; gap: 9px; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
-.sum input[type=number] { width: 100%; min-height: 40px; text-align: center; border: 1px solid var(--linha); border-radius: 7px; background: var(--preto-2); padding: 0; }
+.sum input[type=number] { width: 100%; min-height: 40px; text-align: center; border: 1px solid var(--linha); border-radius: 7px; background: var(--caixa); padding: 0; }
 .sum details { grid-column: 1 / -1; font-size: .88rem; }
 .sum summary { padding: 2px 0; font-weight: 500; color: var(--texto-2); }
 .extras { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-items: end; padding: 6px 0; }
 .extras label { display: grid; gap: 4px; color: var(--texto-2); }
 .sum input[type=radio] { justify-self: center; }
-summary { cursor: pointer; font-weight: 600; color: var(--amarelo); padding: 8px 0; }
-.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--texto); color: var(--preto); padding: 11px 18px; border-radius: 10px; font-weight: 600; z-index: 20; max-width: calc(100vw - 32px); }
+summary { cursor: pointer; font-weight: 600; color: var(--destaque); padding: 8px 0; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--texto); color: var(--fundo); padding: 11px 18px; border-radius: 10px; font-weight: 600; z-index: 20; max-width: calc(100vw - 32px); }
 
 @media (max-width: 860px) {
   .app { display: block; }
@@ -221,15 +338,19 @@ summary { cursor: pointer; font-weight: 600; color: var(--amarelo); padding: 8px
   .topo .marca { display: flex; }
   .topo .marca img { width: 38px; height: 42px; }
   .conta span { display: none; }
-  .topo .seg { order: 3; width: 100%; }
-  .topo .seg button { flex: 1; padding: 0 8px; }
+  .mods { order: 3; width: calc(100% - 12px); margin: 0 6px; }
+  .mods button { gap: 7px; min-height: 46px; padding: 4px 2px; }
+  .mods img { width: 24px; height: 26px; } .mods .ico { width: 21px; height: 21px; }
+  .mods b { font-size: .9rem; } .mods small { font-size: .74rem; }
+  .cena { --alto: calc(100svh - var(--topo) - 84px - env(safe-area-inset-bottom)); }
   .aviso { padding: 9px 14px; }
   main { padding: 18px 14px 104px; }
-  .barra-mob { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0; z-index: 6; background: var(--preto); border-top: 1px solid var(--linha); padding-bottom: env(safe-area-inset-bottom); }
+  .barra-mob { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0; z-index: 6; background: var(--fundo); border-top: 1px solid var(--linha); padding-bottom: env(safe-area-inset-bottom); }
   .barra-mob > * { background: none; border: 0; color: var(--texto-2); text-decoration: none; font-size: .78rem; font-weight: 600; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 60px; }
-  .barra-mob [aria-current] { color: var(--amarelo); }
+  .barra-mob [aria-current] { color: var(--destaque); }
   .toast { bottom: 80px; }
 }
+@media (prefers-reduced-motion: reduce) { .ato .fig, .ato .info { transform: none; transition: none; } .mods::after { transition: none; } }
 @media (max-width: 640px) {
   .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .numeros div { padding: 11px 3px; }
@@ -246,10 +367,12 @@ summary { cursor: pointer; font-weight: 600; color: var(--amarelo); padding: 8px
   .sum { grid-template-columns: repeat(4, minmax(0, 1fr)) 44px; }
   .sum .pres { grid-column: 1 / -1; }
   .extras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sum.tit { position: sticky; top: 0; background: var(--preto); padding: 6px 0; z-index: 1; }
+  .sum.tit { position: sticky; top: 0; background: var(--fundo); padding: 6px 0; z-index: 1; }
   .sum.tit :first-child { display: none; }
+  .ato { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .ato dl { margin: 10px 0 12px; gap: 8px 16px; }
   .ficha.com-foto { grid-template-columns: minmax(0, 1fr); }
-  .retrato { width: 100%; height: min(46vh, 360px); object-fit: contain; background: var(--preto-2); }
+  .retrato { width: 100%; height: min(46vh, 360px); object-fit: contain; background: var(--caixa); }
   th, td { padding: 10px 7px; }
 }
 </style>
@@ -263,7 +386,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--amarelo); padding: 8px
   <div>
     <header class="topo">
       <a class="marca" data-inicio href="#/tudo/painel"><img id="escudo-topo" alt=""><span><b>Corujas FC</b></span></a>
-      <div class="seg" id="seg-mod" role="group" aria-label="Modalidade"></div>
+      <div class="mods" id="seg-mod" role="group" aria-label="Modalidade"></div>
       <div class="conta" id="conta"></div>
     </header>
     <div id="aviso"></div>
@@ -298,6 +421,7 @@ const FORMATOS = ["Grupos + mata-mata", "Pontos corridos", "Mata-mata", "Festiva
 const NOME_MOD = { tudo: "Corujas (geral)", futsal: "Futsal", society: "Society" };
 const TELAS = [
   ["painel", "Painel", "M3 11l9-8 9 8v10h-6v-6H9v6H3z"],
+  ["agenda", "Agenda", "M4 6h16v15H4zM4 11h16M8 3v5M16 3v5M9 16l2 2 4-4"],
   ["jogos", "Jogos", "M3 5h18v14H3zM12 5v14M12 9a3 3 0 100 6 3 3 0 000-6z"],
   ["campeonatos", "Campeonatos", "M7 4h10v6a5 5 0 01-10 0zM7 6H3v1a4 4 0 004 4M17 6h4v1a4 4 0 01-4 4M12 15v5M8 20h8"],
   ["rankings", "Rankings", "M4 20v-7h4v7M10 20V5h4v15M16 20v-10h4v10M2 20h20"],
@@ -309,7 +433,8 @@ const TELAS = [
   ["clube", "O clube", "M12 3l8 2v7c0 5-4 8-8 9-4-1-8-4-8-9V5z"],
   ["gestao", "Gestão", "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"]
 ];
-const SEM_MOD = ["aniversarios", "comissao", "clube", "gestao"];
+const ICO_MOD = { futsal: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8l4 3-1.500 4.500h-5L8 11zM12 3v5M16 11l4.500-1.500M14.500 15.500l3 4M9.500 15.500l-3 4M8 11L3.500 9.500", society: "M3 19V6h18v13M7 6v10h10V6M3 19l4-3M21 19l-4-3M7 11h10M12 6v10" };
+const SEM_MOD = ["agenda", "aniversarios", "comissao", "clube", "gestao"];
 
 /* ---------- utilidades ---------- */
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -330,7 +455,7 @@ const vazio = t => `<p class="vazio">${t}</p>`;
 /* ---------- dados ---------- */
 let db = carregar();
 let sessao = sessionStorage.getItem(CHAVE + "_sessao");
-const ui = { mod: "tudo", tela: "painel", rank: "gols", periodo: "", comp: "", ano: "", jComp: "", jAno: "", elenco: "ativo", rascunho: null };
+const ui = { vista: "cena", mod: "tudo", tela: "painel", rank: "gols", periodo: "", comp: "", ano: "", jComp: "", jAno: "", elenco: "ativo", rascunho: null };
 
 function baseVazia(usuarios = []) {
   return { versao: 2, exemplo: false, regras: { ...REGRAS_PADRAO }, jogadores: [], comissao: [], campeonatos: [], jogos: [], historico: [], pontos: [], fecha: {}, resumos: [], usuarios };
@@ -566,14 +691,40 @@ function tabelaPontos(f) {
 const lideres = (mapa, val) => { const l = ordenar(mapa, val).filter(i => i.pos === 1 && i.x > 0); return l.length ? { quem: l.map(i => apelido(i.p)).join(", "), x: l[0].x } : null; };
 const premio = (tit, l, um, varios, cls = "") => `<div class="premio ${cls}"><span class="sub">${tit}</span><span class="quem">${l ? esc(l.quem) : "Sem registro"}</span>${l ? `<span class="valor">${plural(l.x, um, varios)}${l.extra ? ` ${esc(l.extra)}` : ""}</span>` : ""}</div>`;
 
+/* ---------- agenda ---------- */
+const diaExtenso = iso => { const t = new Date(iso + "T12:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); return t[0].toUpperCase() + t.slice(1); };
+const faltaPara = iso => { const n = Math.round((new Date(iso + "T12:00") - new Date(hoje() + "T12:00")) / 864e5); return n === 0 ? "É hoje!" : n === 1 ? "É amanhã!" : `Faltam ${n} dias`; };
+const linkZap = j => "https://wa.me/?text=" + encodeURIComponent([`*Jogo do Corujas FC*`, `Corujas FC x ${j.adversario}`, `${diaExtenso(j.data)}${j.hora ? ", às " + j.hora : ""}`, j.local, `${NOME_MOD[j.mod]}, ${nomeComp(j)}`, j.obs, location.protocol === "https:" ? location.origin + location.pathname : ""].filter(Boolean).join("\n"));
+
+/* ---------- cena do elenco ---------- */
+/* sem foto, o atleta aparece com a camisa do time: nome e numero ou, sem numero, o escudo */
+function camisaGrande(p) {
+  const n = apelido(p).toUpperCase(), t = Math.min(40, 330 / n.length);
+  return `<svg viewBox="0 0 400 420" aria-hidden="true"><path fill="var(--b)" d="M128 26C152 50 248 50 272 26L342 56 394 166 324 198 316 404H84L76 198 6 166 58 56z"/><path fill="none" stroke="var(--a)" stroke-width="9" d="M17 146L83 177M383 146L317 177M124 32C152 62 248 62 276 32"/><path fill="none" stroke="var(--a)" stroke-width="3" opacity=".55" d="M76 198L94 118M324 198L306 118M88 388H312"/><text x="200" y="128" text-anchor="middle" font-family="Alfa Slab One, Rockwell, serif" font-size="${t.toFixed(1)}" fill="var(--a)">${esc(n)}</text>${p.numero ? `<text x="200" y="322" text-anchor="middle" font-family="Alfa Slab One, Rockwell, serif" font-size="190" fill="var(--a)">${esc(p.numero)}</text>` : `<use href="#escudo-camisa" x="108" y="156" width="184" height="186"/>`}</svg>`;
+}
+function cenaElenco(l) {
+  const porAno = anos(ui.mod).map(a => [a, somar({ mod: ui.mod, ano: a })]);
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="escudo-camisa" viewBox="0 0 707 713"><image href="${ESCUDO}" width="707" height="713"/></symbol></svg><div class="cena">${l.map((p, i) => {
+    const [ano, m] = porAno.find(x => x[1].has(p.id)) || [], t = m?.get(p.id), ns = t ? [["Jogos", t.j], ["Gols", t.g], ["Assistências", t.a], ["MVP", t.mvp]].filter(x => x[1] > 0) : [];
+    return `<article class="ato"><span class="conta-a num">${i + 1} de ${l.length}</span><div class="fig">${fotoDe(p) ? `<img src="${esc(fotoDe(p))}" alt="Foto de ${esc(apelido(p))}">` : camisaGrande(p)}</div><div class="info"><h2>${esc(apelido(p))}</h2><p>${esc(p.posicao)}</p>${ns.length ? `<dl>${ns.map(([a, b]) => `<div><dt>${a} em ${ano}</dt><dd class="num">${b}</dd></div>`).join("")}</dl>` : `<p style="margin:16px 0">Ainda sem números lançados.</p>`}<div class="btns"><button class="btn" data-a="perfil" data-v="${p.id}">Ver estatísticas</button>${podeEditar() ? `<button class="btn leve" data-a="edita-jogador" data-v="${p.id}">Editar</button>` : ""}</div></div></article>`;
+  }).join("")}</div>`;
+}
+let olhoCena;
+function ligarCena() {
+  olhoCena?.disconnect(); const atos = document.querySelectorAll(".ato"); if (!atos.length) return;
+  olhoCena = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("viva", e.isIntersecting)), { threshold: .45 });
+  atos.forEach(a => olhoCena.observe(a));
+}
+function pularPara(i) { const c = $(".cena"), a = c.querySelector(".ato"); scrollTo({ top: scrollY + c.getBoundingClientRect().top - parseFloat(getComputedStyle(a).top) + i * a.offsetHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+
 const VER = {
   painel() {
     const jg = db.jogos.filter(j => daMod(j, ui.mod)), prox = jg.filter(j => j.status === "agendado" && j.data >= hoje()).sort((a, b) => porData(b, a))[0];
     const feitos = jg.filter(j => j.status === "realizado").sort(porData), ano = anos(ui.mod)[0];
     const top = ano ? ordenar(somar({ mod: ui.mod, ano }), t => t.g).slice(0, 5) : [], nv = niver().slice(0, 4);
     return `<section class="capa"><img src="${ESCUDO}" alt="Escudo do Corujas FC"><div class="txt"><div><h1>Voamos juntos, somos corujas</h1><p>Corujas Futebol Clube, Embu das Artes, desde 2015</p></div>
-      <div class="prox">${prox ? `Próximo jogo<br><b>Corujas FC x ${esc(prox.adversario)}</b><br>${dataBR(prox.data)}${prox.hora ? " às " + esc(prox.hora) : ""}${prox.local ? ", " + esc(prox.local) : ""} (${NOME_MOD[prox.mod]})` : "Nenhum jogo agendado"}</div></div></section>
-      <h2>${ui.mod === "tudo" ? "Campanha somando futsal e society" : "Campanha no " + NOME_MOD[ui.mod].toLowerCase()}</h2>${placaTime({ mod: ui.mod })}
+      <div class="prox">${prox ? `Próximo jogo<br><b>Corujas FC x ${esc(prox.adversario)}</b><br>${dataBR(prox.data)}${prox.hora ? " às " + esc(prox.hora) : ""}${prox.local ? ", " + esc(prox.local) : ""} (${NOME_MOD[prox.mod]})<br><button class="btn mini" style="margin-top:10px" data-a="ir" data-v="agenda">Ver detalhes</button>` : "Nenhum jogo agendado"}</div></div></section>
+      <div class="cab"><h2>${ui.mod === "tudo" ? "Histórico geral" : "Campanha no " + NOME_MOD[ui.mod].toLowerCase()}</h2><button class="btn" data-a="telao">Modo telão</button></div>${placaTime({ mod: ui.mod })}
       <div class="duas"><section class="caixa"><h2>Artilharia ${ano || ""}</h2>${top.length ? `<ul class="lista">${top.map(i => `<li><b class="num">${i.pos}</b><span class="cresce">${esc(apelido(i.p))}</span><b class="num">${plural(i.x, "gol", "gols")}</b></li>`).join("")}</ul>` : vazio("Ainda sem gols lançados.")}</section>
       <section class="caixa"><h2>Próximos aniversários</h2>${nv.length ? `<ul class="lista">${nv.map(linhaNiver).join("")}</ul>` : vazio("Cadastre as datas de nascimento no elenco.")}</section></div>
       <div class="cab"><h2>Últimos resultados</h2><button class="link" data-a="ir" data-v="jogos">Ver todos os jogos</button></div>
@@ -625,8 +776,17 @@ const VER = {
   },
   elenco() {
     const l = db.jogadores.filter(p => (ui.mod === "tudo" || p.mods.includes(ui.mod)) && (ui.elenco === "todos" || p.status === ui.elenco)).sort((a, b) => apelido(a).localeCompare(apelido(b)));
-    return cab("Elenco", plural(l.length, "jogador", "jogadores"), btnNovo("novo-jogador", "Novo jogador")) + segm("elenco", [["ativo", "Ativos"], ["inativo", "Ex-atletas"], ["convidado", "Convidados"], ["todos", "Todos"]], ui.elenco, "Situação") +
-      (l.length ? `<section class="caixa"><ul class="lista elenco">${l.map(p => `<li>${camisaAbre(p)}<div class="cresce"><button class="link" data-a="perfil" data-v="${p.id}">${esc(apelido(p))}</button><div class="sub">${p.apelido ? esc(p.nome) + ", " : ""}${esc(p.posicao)}</div><div class="tags">${p.mods.map(tagMod).join("")}</div></div>${podeEditar() ? `<button class="btn mini" data-a="edita-jogador" data-v="${p.id}" aria-label="Editar ${esc(apelido(p))}">Editar</button>` : ""}</li>`).join("")}</ul></section>` : vazio("Nenhum jogador nesta lista."));
+    const podeCena = l.length > 1 && l.length <= 40, cena = podeCena && ui.vista === "cena";
+    return cab("Elenco", plural(l.length, "jogador", "jogadores"), btnNovo("novo-jogador", "Novo jogador")) + `<div class="cab">${segm("elenco", [["ativo", "Ativos"], ["inativo", "Ex-atletas"], ["convidado", "Convidados"], ["todos", "Todos"]], ui.elenco, "Situação")}${podeCena ? segm("vista", [["cena", "Cena"], ["lista", "Lista"]], ui.vista, "Como mostrar") : ""}</div>` +
+      (cena ? `<div class="filtros"><label>Ir para o atleta<select data-pula>${opcoes([["", "Escolha ou role a página"], ...l.map((p, i) => [i, apelido(p)])], "")}</select></label></div>${cenaElenco(l)}` : l.length ? `<section class="caixa"><ul class="lista elenco">${l.map(p => `<li>${camisaAbre(p)}<div class="cresce"><button class="link" data-a="perfil" data-v="${p.id}">${esc(apelido(p))}</button><div class="sub">${p.apelido ? esc(p.nome) + ", " : ""}${esc(p.posicao)}</div><div class="tags">${p.mods.map(tagMod).join("")}</div></div>${podeEditar() ? `<button class="btn mini" data-a="edita-jogador" data-v="${p.id}" aria-label="Editar ${esc(apelido(p))}">Editar</button>` : ""}</li>`).join("")}</ul></section>` : vazio("Nenhum jogador nesta lista."));
+  },
+  agenda() {
+    const ag = db.jogos.filter(j => j.status === "agendado").sort((a, b) => porData(b, a)), prox = ag.filter(j => j.data >= hoje()), atras = ag.filter(j => j.data < hoje()), p = prox[0];
+    const botoes = j => podeEditar() ? `<button class="btn mini" data-a="edita-jogo" data-v="${j.id}">Editar</button>` : "";
+    return cab("Agenda", "Os próximos jogos do Corujas", podeEditar() ? btnNovo("novo-agendado", "Cadastrar jogo") : `<button class="btn" data-a="novo-agendado">Entrar para cadastrar jogo</button>`) +
+      (p ? `<section class="proximo"><span class="falta">${faltaPara(p.data)}</span><div class="duelo"><img src="${ESCUDO}" alt=""><div><h2>Corujas FC x ${esc(p.adversario)}</h2><p class="sub">${diaExtenso(p.data)}${p.hora ? ", às " + esc(p.hora) : ""}</p><p class="sub">${[p.local, NOME_MOD[p.mod], nomeComp(p), p.rodada].filter(Boolean).map(esc).join(", ")}</p></div></div>${p.obs ? `<p class="recado">${esc(p.obs)}</p>` : ""}<div class="tags"><a class="btn" target="_blank" rel="noopener" href="${esc(linkZap(p))}">Chamar o time no WhatsApp</a>${botoes(p)}</div></section>` : `<section class="caixa">${vazio("Nenhum jogo marcado por enquanto.")}</section>`) +
+      (prox.length > 1 ? `<section class="caixa"><h2>Depois deste</h2><ul class="lista">${prox.slice(1).map(j => `<li><div class="cresce"><b>Corujas FC x ${esc(j.adversario)}</b><div class="sub">${diaExtenso(j.data)}${j.hora ? ", às " + esc(j.hora) : ""}${j.local ? ", " + esc(j.local) : ""}</div>${tagMod(j.mod)}</div><a class="btn mini" target="_blank" rel="noopener" href="${esc(linkZap(j))}" aria-label="Avisar no WhatsApp: jogo contra ${esc(j.adversario)}">Avisar</a>${botoes(j)}</li>`).join("")}</ul></section>` : "") +
+      (atras.length && podeEditar() ? `<section class="caixa"><h2>Esperando o resultado</h2><p class="sub">A data já passou. Abra o jogo, mude para Realizado e coloque o placar.</p><ul class="lista">${atras.map(j => `<li><div class="cresce"><b>Corujas FC x ${esc(j.adversario)}</b><div class="sub">${dataBR(j.data)}</div></div><button class="btn mini pri" data-a="edita-jogo" data-v="${j.id}">Lançar placar</button></li>`).join("")}</ul></section>` : "");
   },
   aniversarios() {
     const l = niver(), m = new Date().getMonth() + 1, mes = l.filter(x => x.m === m).sort((a, b) => a.d - b.d);
@@ -660,14 +820,19 @@ const VER = {
 function desenhar() {
   const nav = (t, cls) => `<a href="#/${ui.mod}/${t[0]}"${t[0] === ui.tela ? ' aria-current="page"' : ""}>${ico(t[2])}<span>${cls ? t[1].split(" ")[0] : t[1]}</span></a>`;
   $("#menu").innerHTML = TELAS.map(t => nav(t)).join("");
-  const curtos = ["painel", "jogos", "rankings", "elenco"];
+  const curtos = ["painel", "agenda", "rankings", "elenco"];
   $("#barra").innerHTML = TELAS.filter(t => curtos.includes(t[0])).map(t => nav(t, 1)).join("") + `<button data-a="mais"${curtos.includes(ui.tela) ? "" : ' aria-current="true"'}>${ico("M4 6h16M4 12h16M4 18h16")}<span>Menu</span></button>`;
   $("#seg-mod").hidden = SEM_MOD.includes(ui.tela);
-  $("#seg-mod").innerHTML = ["tudo", "futsal", "society"].map(m => `<button data-a="mod" data-v="${m}" aria-pressed="${m === ui.mod}">${m === "tudo" ? "Corujas (tudo)" : NOME_MOD[m]}</button>`).join("");
-  const u = usuario();
-  $("#conta").innerHTML = u ? `<span>${esc(u.nome)}</span><button class="btn mini" data-a="sair">Sair</button>` : `<span>Visitante</span><button class="btn mini pri" data-a="entrar">Entrar</button>`;
+  const mods = ["tudo", "futsal", "society"], sm = $("#seg-mod");
+  if (!sm.children.length) sm.innerHTML = mods.map(m => `<button data-a="mod" data-v="${m}">${m === "tudo" ? `<img src="${ESCUDO}" alt="">` : ico(ICO_MOD[m])}<span><b>${m === "tudo" ? "Corujas" : NOME_MOD[m]}</b><small></small></span></button>`).join("");
+  sm.style.setProperty("--i", mods.indexOf(ui.mod));
+  [...sm.children].forEach((b, i) => { b.setAttribute("aria-pressed", mods[i] === ui.mod); b.querySelector("small").textContent = `${doTime({ mod: mods[i] }).j.toLocaleString("pt-BR")} jogos`; });
+  const u = usuario(), claro = document.documentElement.dataset.tema === "claro";
+  $("meta[name=theme-color]").content = claro ? "#ffffff" : "#17100f";
+  $("#conta").innerHTML = `<button class="btn mini tema" data-a="tema" aria-label="Mudar para o modo ${claro ? "escuro" : "claro"}" title="Modo ${claro ? "escuro" : "claro"}">${ico(claro ? "M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z" : "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5")}</button>` + (u ? `<span>${esc(u.nome)}</span><button class="btn mini" data-a="sair">Sair</button>` : `<span>Visitante</span><button class="btn mini pri" data-a="entrar">Entrar</button>`);
   $("#aviso").innerHTML = db.exemplo ? `<div class="aviso">Jogadores, jogos e títulos desta versão são inventados, só para testar.${ehPrincipal() ? ` <button class="link" data-a="zerar">Começar do zero</button>` : ""}</div>` : "";
   $("#tela").innerHTML = VER[ui.tela]();
+  document.documentElement.style.setProperty("--topo", $(".topo").offsetHeight + "px"); ligarCena();
   document.querySelectorAll("#tela .seg").forEach(s => { const b = s.querySelector("[aria-pressed=true]"); if (b) s.scrollLeft = b.offsetLeft - s.offsetLeft - 40; });
 }
 function rota() {
@@ -705,9 +870,11 @@ function janComp(id) {
   janela(id ? "Editar campeonato" : "Novo campeonato", formulario("comp", id, `<div class="form">${campo("Nome", "nome", c.nome, "required", "todo")}${selecao("Modalidade", "mod", [["futsal", "Futsal"], ["society", "Society"]], c.mod)}${campo("Ano", "ano", c.ano, 'type="number" min="2015" max="2100" required')}${selecao("Formato", "formato", FORMATOS, c.formato)}${selecao("Colocação", "resultado", RESULTADOS, c.resultado)}</div>`, "apaga-comp"));
 }
 const listaComp = mod => [["", "Amistoso"], ...db.campeonatos.filter(c => c.mod === mod).sort((a, b) => b.ano - a.ano).map(c => [c.id, `${c.nome} ${c.ano}`])];
-function janJogo(id) {
+function janJogo(id, agendar) {
   const j = db.jogos.find(x => x.id === id) || { mod: ui.mod === "society" ? "society" : "futsal", data: hoje(), hora: "20:00", status: "realizado", pro: 0, contra: 0 };
-  janela(id ? "Editar jogo" : "Novo jogo", formulario("jogo", id, `<div class="form">${campo("Adversário", "adversario", j.adversario, "required", "todo")}${campo("Data", "data", j.data, 'type="date" required')}${campo("Horário", "hora", j.hora, 'type="time"')}${selecao("Modalidade", "mod", [["futsal", "Futsal"], ["society", "Society"]], j.mod, "", 'data-troca="mod-jogo"')}${selecao("Competição", "compId", listaComp(j.mod), j.compId)}${campo("Rodada ou fase", "rodada", j.rodada)}${campo("Quadra ou campo", "local", j.local)}${selecao("Situação", "status", [["realizado", "Realizado"], ["agendado", "Agendado"]], j.status)}${campo("Gols do Corujas", "pro", j.pro, 'type="number" min="0" max="99" required')}${campo("Gols do adversário", "contra", j.contra, 'type="number" min="0" max="99" required')}</div><label class="pres" style="display:flex;gap:9px;align-items:center"><input type="checkbox" name="wo"${j.wo ? " checked" : ""}>Decidido por W.O.</label>`, "apaga-jogo", id ? "Salvar" : "Salvar e abrir súmula"));
+  const recado = `<label class="campo todo">Recado para os atletas<textarea name="obs" style="min-height:84px;font:inherit;white-space:pre-wrap" placeholder="Horário de chegada, uniforme, endereço...">${esc(j.obs)}</textarea></label>`;
+  if (agendar) return janela("Cadastrar próximo jogo", formulario("jogo", null, `<input type="hidden" name="status" value="agendado"><input type="hidden" name="pro" value="0"><input type="hidden" name="contra" value="0"><div class="form">${campo("Adversário", "adversario", "", "required", "todo")}${campo("Data", "data", "", `type="date" min="${hoje()}" required`)}${campo("Horário", "hora", "", 'type="time"')}${selecao("Modalidade", "mod", [["futsal", "Futsal"], ["society", "Society"]], j.mod, "", 'data-troca="mod-jogo"')}${selecao("Competição", "compId", listaComp(j.mod), "")}${campo("Quadra ou campo", "local", "", "", "todo")}${campo("Rodada ou fase", "rodada", "", "", "todo")}${recado}</div>`, null, "Salvar jogo"));
+  janela(id ? "Editar jogo" : "Novo jogo", formulario("jogo", id, `<div class="form">${campo("Adversário", "adversario", j.adversario, "required", "todo")}${campo("Data", "data", j.data, 'type="date" required')}${campo("Horário", "hora", j.hora, 'type="time"')}${selecao("Modalidade", "mod", [["futsal", "Futsal"], ["society", "Society"]], j.mod, "", 'data-troca="mod-jogo"')}${selecao("Competição", "compId", listaComp(j.mod), j.compId)}${campo("Rodada ou fase", "rodada", j.rodada)}${campo("Quadra ou campo", "local", j.local)}${selecao("Situação", "status", [["realizado", "Realizado"], ["agendado", "Agendado"]], j.status)}${campo("Gols do Corujas", "pro", j.pro, 'type="number" min="0" max="99" required')}${campo("Gols do adversário", "contra", j.contra, 'type="number" min="0" max="99" required')}${recado}</div><label class="pres" style="display:flex;gap:9px;align-items:center"><input type="checkbox" name="wo"${j.wo ? " checked" : ""}>Decidido por W.O.</label>`, "apaga-jogo", id ? "Salvar" : "Salvar e abrir súmula"));
 }
 function janSumula(id) {
   const j = db.jogos.find(x => x.id === id); if (!j) return;
@@ -787,14 +954,15 @@ function janConferir(r) {
 /* ---------- ações dos botões ---------- */
 const EDITOR = ["lanca-", "novo-", "edita-", "apaga-"], DONO = ["novo-resumo", "edita-resumo", "apaga-resumo", "novo-usuario", "tira-usuario", "importar", "grava-import", "limpa-hist", "backup", "restaurar", "zerar"];
 const ACOES = {
-  mod: v => ir(ui.tela, v), ir: v => ir(v), fechar, perfil: v => janPerfil(v), jogo: janSumula, comp: verComp,
-  rank: v => { ui.rank = v; desenhar(); }, elenco: v => { ui.elenco = v; desenhar(); },
+  mod: v => ir(ui.tela, v), ir: v => ir(v), fechar, telao: () => abrirTelao(), perfil: v => janPerfil(v), jogo: janSumula, comp: verComp,
+  rank: v => { ui.rank = v; desenhar(); }, elenco: v => { ui.elenco = v; desenhar(); }, vista: v => { ui.vista = v; desenhar(); },
+  tema: () => { const t = document.documentElement.dataset.tema === "claro" ? "escuro" : "claro"; document.documentElement.dataset.tema = t; try { localStorage.setItem(CHAVE + "_tema", t); } catch { /* vale só nesta visita */ } desenhar(); $("[data-a=tema]").focus(); },
   mais: () => janela("Menu", `<nav class="menu">${TELAS.map(t => `<a href="#/${ui.mod}/${t[0]}" data-a="fechar"${t[0] === ui.tela ? ' aria-current="page"' : ""}>${ico(t[2])}${t[1]}</a>`).join("")}</nav>`),
   entrar: () => db.usuarios.length
     ? janela("Entrar", formulario("login", null, `${selecao("Usuário", "id", db.usuarios.map(u => [u.id, u.nome]))}${campo("Senha", "senha", "", 'type="password" autocomplete="current-password" required')}`, null, "Entrar"))
     : janela("Primeiro acesso", formulario("primeiro", null, `<p>Crie o usuário principal. Ele controla tudo e pode liberar outros editores.</p>${campo("Seu nome", "nome", "", 'required autocomplete="username"')}${campo("Senha (mínimo 6 caracteres)", "senha", "", 'type="password" minlength="6" autocomplete="new-password" required')}`, null, "Criar e entrar")),
   sair: () => { sessao = null; sessionStorage.removeItem(CHAVE + "_sessao"); desenhar(); },
-  "novo-jogador": () => janJogador(), "edita-jogador": janJogador, "novo-membro": () => janMembro(), "edita-membro": janMembro, "novo-comp": () => janComp(), "edita-comp": janComp, "novo-jogo": () => janJogo(), "edita-jogo": janJogo,
+  "novo-jogador": () => janJogador(), "edita-jogador": janJogador, "novo-membro": () => janMembro(), "edita-membro": janMembro, "novo-comp": () => janComp(), "edita-comp": janComp, "novo-jogo": () => janJogo(), "edita-jogo": v => janJogo(v), "novo-agendado": () => janJogo(null, true),
   "novo-usuario": () => janela("Novo editor", formulario("editor", null, `${campo("Nome", "nome", "", "required")}${campo("Senha (mínimo 6 caracteres)", "senha", "", 'type="password" minlength="6" autocomplete="new-password" required')}`, null, "Criar editor")),
   async "tira-usuario"(id) { const u = db.usuarios.find(x => x.id === id); if (await confirmar(`Remover o acesso de ${u.nome}?`, "Remover")) { db.usuarios = db.usuarios.filter(x => x.id !== id); concluir("Acesso removido"); } },
   async "apaga-jogador"(id) {
@@ -912,6 +1080,70 @@ document.addEventListener("pointerover", e => {
 document.documentElement.addEventListener("pointerleave", tirarZoom);
 for (const ev of ["click", "keydown", "scroll"]) addEventListener(ev, tirarZoom, { capture: true, passive: true });
 
+/* ---------- modo telão: telas que passam sozinhas na TV ---------- */
+const TEMPO_TELAO = 9000;
+function telasTelao() {
+  const mod = ui.mod, ano = anos(mod)[0], f = { mod, ano }, onde = mod === "tudo" ? "" : NOME_MOD[mod] + ", ", temp = `${onde || "Corujas, "}temporada ${ano}`;
+  const tela = (tit, sub, corpo) => `<section class="tl"><header><div><h2>${tit}</h2><p>${sub}</p></div><img src="${ESCUDO}" alt=""></header><div class="corpo">${corpo}</div></section>`;
+  const top = (tit, sub, mapa, val) => {
+    const l = ordenar(mapa, val).filter(i => i.x > 0).slice(0, 5); if (!l.length) return "";
+    return tela(tit, sub, l.map(i => `<div class="barra"><span class="pos">${i.pos}</span>${camisa(i.p)}<div style="min-width:0"><div class="nome">${esc(apelido(i.p))}</div><i style="--w:${(i.x / l[0].x * 100).toFixed(1)}%"></i></div><span class="val num">${i.x}</span></div>`).join(""));
+  };
+  const linha = (a, b, c) => `<div class="linha-t">${a}<div class="cresce">${b}</div>${c}</div>`;
+  const capa = `<section class="tl capa-t"><div><img src="${ESCUDO}" alt="Escudo do Corujas FC"><h2>Voamos juntos, somos corujas</h2><p>Corujas Futebol Clube, Embu das Artes, desde 2015</p></div></section>`;
+  if (!ano) return [capa];
+  const s = somar(f), jogos = filtraJogos(f).sort(porData), nv = niver().slice(0, 5);
+  const gol = jogos.filter(j => !j.wo && j.pro > j.contra).sort((a, b) => (b.pro - b.contra) - (a.pro - a.contra) || b.pro - a.pro)[0];
+  const px = db.jogos.filter(j => j.status === "agendado" && j.data >= hoje() && daMod(j, mod)).sort((a, b) => porData(b, a))[0];
+  const base = [capa,
+    px ? `<section class="tl capa-t amarela"><div><p>Próximo jogo: ${faltaPara(px.data).toLowerCase()}</p><h2>Corujas FC x ${esc(px.adversario)}</h2><p style="font-size:1.6em"><b>${diaExtenso(px.data)}${px.hora ? ", às " + esc(px.hora) : ""}</b></p><p>${esc(px.local || nomeComp(px))}</p></div></section>` : "",
+    tela("Campanha do ano", temp, placaTime(f)),
+    top("Artilharia", temp, s, t => t.g), top("Assistências", temp, s, t => t.a), top("Mais vezes MVP", temp, s, t => t.mvp), top("Melhores do ano", `${temp}, em pontos`, quadro(f), q => q.pts),
+    jogos.length ? tela("Últimos resultados", temp, jogos.slice(0, 5).map(j => linha(`<span class="res ${j.pro > j.contra ? "V" : j.pro < j.contra ? "D" : "E"}">${j.pro > j.contra ? "Vitória" : j.pro < j.contra ? "Derrota" : "Empate"}</span>`, `<b>${esc(j.adversario)}</b><div class="sub">${dataBR(j.data)}, ${esc(nomeComp(j))}</div>`, `<strong>${j.pro} x ${j.contra}</strong>`)).join("")) : "",
+    gol ? `<section class="tl capa-t amarela"><div><p>Maior goleada de ${ano}</p><h2 style="font-size:7em">${gol.pro} x ${gol.contra}</h2><p style="font-size:1.6em"><b>contra ${esc(gol.adversario)}</b></p><p>${dataBR(gol.data)}, ${esc(nomeComp(gol))}</p></div></section>` : "",
+    top("Maiores artilheiros da história", mod === "tudo" ? "Futsal e society somados" : NOME_MOD[mod], somar({ mod }), t => t.g),
+    nv.length ? tela("Próximos aniversários", "Jogadores, comissão e diretoria", nv.map(x => linha(camisa(x.p), `<b>${esc(apelido(x.p))}</b><div class="sub">${esc(x.papel)}</div>`, `<strong>${x.faltam === 0 ? "Hoje!" : `${String(x.d).padStart(2, "0")}/${String(x.m).padStart(2, "0")}`}</strong>`)).join("")) : ""
+  ].filter(Boolean);
+  /* cada atleta com foto ganha uma tela, intercalada com os rankings */
+  const fotos = db.jogadores.filter(p => fotoDe(p) && p.status === "ativo" && (mod === "tudo" || p.mods.includes(mod))).sort((a, b) => (s.get(b.id)?.g || 0) - (s.get(a.id)?.g || 0)).map(p => {
+    const t = s.get(p.id) || zero(), ns = [["Jogos", t.j], ["Gols", t.g], ["Assistências", t.a], ["Pontos", t.pts]].filter(x => x[1] > 0);
+    return `<section class="tl atleta amarela"><img src="${esc(fotoDe(p))}" alt="Foto de ${esc(apelido(p))}"><div><h2>${esc(apelido(p))}</h2><p>${esc(p.posicao)}</p>${ns.length ? `<dl>${ns.map(([a, b]) => `<div><dt>${a} em ${ano}</dt><dd class="num">${b}</dd></div>`).join("")}</dl>` : ""}</div></section>`;
+  });
+  const saida = []; base.forEach((b, i) => { saida.push(b); if (i && fotos.length) saida.push(fotos.shift()); });
+  return [...saida, ...fotos];
+}
+function abrirTelao() {
+  if ($(".telao")) return;
+  const t = document.createElement("div"), app = [$(".app"), $("#barra")], volta = document.activeElement; let telas = telasTelao(), i = -1, pausa = false, rel, some, trava, cheia = false;
+  t.className = "telao"; t.tabIndex = -1; t.setAttribute("role", "dialog"); t.setAttribute("aria-label", "Modo telão");
+  t.innerHTML = `<div class="tempo"></div><nav><button class="btn" data-t="ant">Anterior</button><button class="btn" data-t="pausa">Pausar</button><button class="btn" data-t="prox">Próxima</button><button class="btn" data-t="sair">Sair</button></nav>`;
+  document.body.append(t); document.body.style.overflow = "hidden"; app.forEach(a => a.inert = true); t.focus();
+  const barra = t.querySelector(".tempo");
+  const contar = () => {
+    clearTimeout(rel); barra.getAnimations().forEach(a => a.cancel()); barra.style.transform = "scaleX(0)";
+    if (!pausa) { rel = setTimeout(mostrar, TEMPO_TELAO, 1); barra.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], TEMPO_TELAO); }
+  };
+  function mostrar(passo) {
+    i += passo; if (i >= telas.length) { telas = telasTelao(); i = 0; } if (i < 0) i = telas.length - 1; /* a cada volta os números são refeitos */
+    t.querySelectorAll(".tl").forEach(v => { v.classList.remove("on"); setTimeout(() => v.remove(), 520); });
+    barra.insertAdjacentHTML("beforebegin", telas[i]); const n = barra.previousElementSibling; n.getBoundingClientRect(); n.classList.add("on"); contar();
+  }
+  const acorda = () => { t.classList.remove("parado"); clearTimeout(some); some = setTimeout(() => { if (!pausa) t.classList.add("parado"); }, 3000); };
+  const naoDorme = async () => { try { if (!document.hidden) trava = await navigator.wakeLock?.request("screen"); if (!t.isConnected) trava?.release(); } catch { /* sem suporte: a TV segue a própria configuração */ } };
+  const sair = () => {
+    clearTimeout(rel); clearTimeout(some); trava?.release().catch(() => {}); t.remove(); document.body.style.overflow = ""; app.forEach(a => a.inert = false);
+    removeEventListener("keydown", tecla); removeEventListener("hashchange", sair); document.removeEventListener("fullscreenchange", tela); document.removeEventListener("visibilitychange", naoDorme);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); volta?.focus?.();
+  };
+  const faz = { ant: () => mostrar(-1), prox: () => mostrar(1), sair, pausa: () => { pausa = !pausa; t.querySelector("[data-t=pausa]").textContent = pausa ? "Continuar" : "Pausar"; contar(); } };
+  const tela = () => { if (document.fullscreenElement) cheia = true; else if (cheia) sair(); };
+  const tecla = e => { acorda(); if (e.key === " " && e.target.matches("button")) return; const a = { ArrowRight: "prox", ArrowLeft: "ant", " ": "pausa", Escape: "sair" }[e.key]; if (a) { e.preventDefault(); faz[a](); } };
+  t.addEventListener("click", e => { const b = e.target.closest("[data-t]"); acorda(); if (b) { faz[b.dataset.t](); acorda(); } });
+  t.addEventListener("pointermove", acorda);
+  addEventListener("keydown", tecla); addEventListener("hashchange", sair); document.addEventListener("fullscreenchange", tela); document.addEventListener("visibilitychange", naoDorme);
+  t.requestFullscreen?.().catch(() => {}); naoDorme(); mostrar(1); acorda();
+}
+
 /* ---------- abertura: as corujas voam e a última pousa no escudo ----------
    Os desenhos saem do próprio escudo. Se o escudo mudar, ajuste as faixas de números abaixo. */
 function abertura() {
@@ -969,6 +1201,7 @@ document.addEventListener("submit", async e => {
 document.addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.f) { ui[t.dataset.f] = t.value; desenhar(); document.querySelector(`[data-f="${t.dataset.f}"]`)?.focus(); }
+  if ("pula" in t.dataset && t.value !== "") pularPara(+t.value);
   if (t.dataset.perfil) { janPerfil(t.dataset.perfil, t.value); $("[data-perfil]").focus(); }
   if (t.dataset.foto && t.files[0]) trocarFoto(t.dataset.foto, t.files[0]);
   if ("previa" in t.dataset && t.files[0]) { const u = URL.createObjectURL(t.files[0]), i = new Image(); i.alt = ""; i.onload = i.onerror = () => URL.revokeObjectURL(u); i.src = u; t.closest(".ficha").querySelector(".camisa").replaceChildren(i); }
@@ -976,6 +1209,7 @@ document.addEventListener("change", e => {
   const l = t.closest(".sum[data-p]"); if (l && t.dataset.k !== "pres" && (t.type === "radio" || +t.value > 0)) l.querySelector("[data-k=pres]").checked = true;
 });
 addEventListener("hashchange", rota);
+addEventListener("resize", () => document.documentElement.style.setProperty("--topo", $(".topo").offsetHeight + "px"));
 addEventListener("storage", e => { if (e.key === CHAVE) { db = carregar(); if (!$("#janela").open) desenhar(); } });
 rota();
 abertura();
